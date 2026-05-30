@@ -1,0 +1,54 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-gdelt-documents"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "GDELT DOC 2.0 news documents subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-gdelt-documents"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "gdelt.document/list",
+  "gdelt.document/get",
+  "gdelt.document/schema",
+  "health/check",
+]
+subject_kinds = ["gdelt.document"]
+
+[[env]]
+key = "GDELT_QUERY"
+description = "Optional GDELT DOC 2.0 search query. Defaults to climate change."
+required = false
+
+[[env]]
+key = "GDELT_API_URL"
+description = "Optional GDELT DOC 2.0 API URL. Defaults to https://api.gdeltproject.org/api/v2/doc/doc."
+required = false
+
+[[env]]
+key = "GDELT_TIMESPAN"
+description = "Optional GDELT timespan such as 1day, 1week, or 24h. Defaults to 1day."
+required = false
+
+[[env]]
+key = "GDELT_SORT"
+description = "Optional GDELT sort mode. Defaults to datedesc."
+required = false
+
+[[env]]
+key = "GDELT_LOCAL_QUERY"
+description = "Optional local text query applied to GDELT documents after fetch."
+required = false
+
+[[env]]
+key = "GDELT_LIMIT"
+description = "Optional maximum document count from 1 to 250. Defaults to 25."
+required = false
